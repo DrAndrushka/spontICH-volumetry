@@ -1,0 +1,208 @@
+{
+  "identical": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.6955555555555558,
+        "optimism_corrected": 0.6909694538470217
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.2225194919125392,
+        "optimism_corrected": 0.2282576473415369
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.990120438209561
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": -3.2460346834773425e-17,
+        "optimism_corrected": -0.01649809975121341
+      }
+    ],
+    "resample_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resample_aucs": [
+      0.6929914529914531,
+      0.6863247863247862,
+      0.6976068376068376,
+      0.6955555555555557,
+      0.699145299145299,
+      0.6914529914529913,
+      0.6914529914529913,
+      0.6883760683760685,
+      0.699145299145299,
+      0.6981196581196583
+    ],
+    "failed_bootstraps": []
+  },
+  "fixed": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.6955555555555556,
+        "optimism_corrected": 0.6909694538470218
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.22251949191253906,
+        "optimism_corrected": 0.22825764734153675
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.9901204382095609
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": -3.246034683477343e-17,
+        "optimism_corrected": -0.016498099751213406
+      }
+    ],
+    "resample_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resample_aucs": [
+      0.692991452991453,
+      0.6863247863247862,
+      0.6976068376068376,
+      0.6955555555555556,
+      0.699145299145299,
+      0.6914529914529913,
+      0.6914529914529913,
+      0.6883760683760684,
+      0.699145299145299,
+      0.6981196581196581
+    ],
+    "failed_bootstraps": []
+  },
+  "selected_one": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.6694017094017094,
+        "optimism_corrected": 0.6567070874973184
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.23104139683037594,
+        "optimism_corrected": 0.23701115674424567
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.9927854168533883
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": -1.869459656354425e-17,
+        "optimism_corrected": -0.009720150519739608
+      }
+    ],
+    "resample_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resample_aucs": [
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094,
+      0.6694017094017094
+    ],
+    "failed_bootstraps": [],
+    "selection_counts": {
+      "a": 10
+    },
+    "selection_resamples": 10
+  },
+  "selected_two": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.6955555555555556,
+        "optimism_corrected": 0.6767976127417313
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.22251949191253906,
+        "optimism_corrected": 0.2311573824821548
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.916060217374393
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": -3.246034683477343e-17,
+        "optimism_corrected": -0.021769452738345876
+      }
+    ],
+    "resample_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resample_aucs": [
+      0.6501994301994302,
+      0.6567521367521367,
+      0.6418803418803419,
+      0.6955555555555556,
+      0.699145299145299,
+      0.6914529914529913,
+      0.6914529914529913,
+      0.6883760683760684,
+      0.6503703703703705,
+      0.6981196581196581
+    ],
+    "failed_bootstraps": [],
+    "selection_counts": {
+      "a": 10,
+      "c": 4,
+      "b": 6
+    },
+    "selection_resamples": 10
+  }
+}

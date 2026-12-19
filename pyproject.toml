@@ -1,0 +1,43 @@
+# Ylivertainen — the shared research machinery. Python dependencies.
+# Floors below are the minimums the code needs; uv.lock pins the exact tested versions.
+# Clean install (repo root): uv sync --frozen  (or into an existing Python: pip install -e .)
+
+[project]
+name = "ylivertainen"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=2.2,<4",       # tables: loading, schema, pipeline tables
+    "numpy>=2.0,<3",        # arrays behind stats, design matrices, imputation
+    "scipy>=1.11",          # χ², Fisher, normal tails, root-finding, figure maths
+    "statsmodels>=0.14",    # logistic regression, VIF, proportion CIs, LOESS trend lines
+    "scikit-learn>=1.4",    # ROC/AUC/Brier metrics (formal MICE runs in R)
+    "matplotlib>=3.8",      # every figure, through heavy_machinery/design/style.py
+    "SciencePlots>=2.1",    # `science` + `nature` figure styles
+    "seaborn>=0.13",        # DDA bars and histograms, missingness grid
+    "openpyxl>=3.1",        # Excel cohort exports (.xlsx)
+    "pyarrow>=15.0",        # parquet hand-offs and MICE draws
+    "pandera>=0.20",        # schema validation of the cleaned and imputed cohorts
+    "pytest>=8.0",          # tests (tests/)
+    "pytest-xdist>=3.5",    # 8 test workers (-n 8 in addopts below)
+    "marimo>=0.26",         # the notebook; missingness.py imports it too
+    "ruff>=0.16",           # unused-import lint (ruff check --select F401)
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["heavy_machinery"]  # editable install: `import heavy_machinery` from any study folder
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "heavy_machinery/300_spartans"]  # 300 spartans: the fully synthetic study the machinery tests run on
+# 8 workers at once (pytest-xdist); add -n 0 to run one by one, e.g. when debugging with print.
+addopts = "-n 8 --strict-markers"
+markers = ["realdata: needs the patient-derived OUTPUT_THAT_WORKS/; skipped without it (run: pytest -m \"not realdata\")"]
+filterwarnings = [
+    "ignore::PendingDeprecationWarning:seaborn.categorical",
+    "ignore::ResourceWarning",
+]

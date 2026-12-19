@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Test / type / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+__marimo__/
+
+# Secrets
+.env
+
+# PHI & local inputs (*.xlsx anywhere, e.g. heavy_machinery/)
+*.xlsx
+*.xls
+*.csv
+!heavy_machinery/300_spartans/300_spartans.xlsx
+data/
+
+# Generated pipeline outputs (anywhere under the repo)
+output/
+outputs/
+legacy_outputs/
+model_artifacts/
+*.parquet
+*.tmp
+OUTPUT_THAT_WORKS/
+
+# R (formal MICE engine, heavy_machinery/scripts/run_mice.R). The engine itself is tracked;
+# these are stray runtime artifacts. MICE exchange/run files live under
+# OUTPUT_THAT_WORKS/missingness/mice/ and are already ignored via OUTPUT_THAT_WORKS/.
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+Rplots.pdf
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+Icon?
+

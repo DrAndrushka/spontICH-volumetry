@@ -1,0 +1,110 @@
+{
+  "1_False": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.7126315789473684,
+        "optimism_corrected": 0.685328580376315
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.21803517844034465,
+        "optimism_corrected": 0.2342093463189044
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.8771934595529485
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": 1.0087599021693309e-17,
+        "optimism_corrected": -0.08625133102164693
+      }
+    ],
+    "successful_bootstraps": 8
+  },
+  "1_True": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.7126315789473684,
+        "optimism_corrected": 0.685328580376315
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.21803517844034465,
+        "optimism_corrected": 0.2342093463189044
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.8771934595529485
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": 1.0087599021693309e-17,
+        "optimism_corrected": -0.08625133102164698
+      }
+    ],
+    "successful_bootstraps": 8,
+    "selection_counts": {
+      "x": 8,
+      "z": 8
+    }
+  },
+  "2_False": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.7912280701754386,
+        "optimism_corrected": 0.7644240483758662
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.18274660994177322,
+        "optimism_corrected": 0.20044539187845878
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.8762568677426418
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": 2.5132910459281667e-17,
+        "optimism_corrected": -0.12254734979051066
+      }
+    ],
+    "successful_bootstraps": 8
+  },
+  "2_True": {
+    "metrics": [
+      {
+        "metric": "AUC",
+        "apparent": 0.7912280701754386,
+        "optimism_corrected": 0.7644240483758662
+      },
+      {
+        "metric": "Brier score",
+        "apparent": 0.18274660994177322,
+        "optimism_corrected": 0.20044539187845878
+      },
+      {
+        "metric": "Calibration slope",
+        "apparent": 1.0,
+        "optimism_corrected": 0.8762568677426418
+      },
+      {
+        "metric": "Calibration intercept",
+        "apparent": 2.5132910459281667e-17,
+        "optimism_corrected": -0.12254734979051066
+      }
+    ],
+    "successful_bootstraps": 8,
+    "selection_counts": {
+      "x": 8,
+      "z": 8
+    }
+  }
+}

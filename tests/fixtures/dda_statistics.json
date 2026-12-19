@@ -1,0 +1,58 @@
+{
+  "_stats_continuous": {
+    "n": 5,
+    "n_unique": 5,
+    "missing_pct": 16.67,
+    "min": 1.0,
+    "p_5th": 1.2,
+    "q1": 2.0,
+    "median": 3.0,
+    "q3": 4.0,
+    "mean": 3.0,
+    "trimmed_mean": 3.0,
+    "p_95th": 4.8,
+    "max": 5.0,
+    "mode": null,
+    "std": 1.5811388300841898,
+    "cv": 0.5270462766947299,
+    "iqr": 2.0,
+    "skewness": 0.0,
+    "kurtosis": -1.3
+  },
+  "_stats_categorical": {
+    "n": 3,
+    "n_unique": 2,
+    "missing_pct": 25.0,
+    "ordered": true,
+    "first_mode": "a",
+    "first_mode_pct": 66.67,
+    "second_mode": null,
+    "second_mode_pct": null,
+    "rarest": "b",
+    "rarest_pct": 33.33,
+    "max_class_imbalance": 2.0,
+    "median_category": "a",
+    "balance": 0.9183,
+    "entropy_bin": 0.9183
+  },
+  "_stats_binary": {
+    "n": 3,
+    "n_unique": 2,
+    "missing_pct": 25.0,
+    "ordered": false,
+    "mode": true,
+    "mode_pct": 66.67,
+    "rarest": false,
+    "rarest_pct": 33.33,
+    "max_class_imbalance": 2.0,
+    "balance": 0.9183,
+    "entropy_bin": 0.9183
+  },
+  "_stats_datetime": {
+    "n": 2,
+    "missing_pct": 33.33,
+    "min": "2020-01-01 00:00:00",
+    "max": "2020-01-03 00:00:00",
+    "span_days": 2
+  }
+}
