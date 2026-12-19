@@ -60,107 +60,29 @@ results are refused if the data, the models or the code have changed since. The 
 
 ## 📊 Statistical methods
 
-Python 3.14.10 with pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1,
-matplotlib 3.11.2 and marimo 0.26.1. Tests are two-sided at α = 0.05; p values are Holm-adjusted where listed
-under Multiple testing. The analyzed cohort has no missing values, so nothing is imputed. One patient was
-admitted twice; the later admission is excluded. Every bootstrap uses 1000 resamples of the patients and seed
-20260801 unless stated otherwise. Reporting follows STROBE and TRIPOD+AI.
+Python 3.14.10 with pandas, NumPy, SciPy, statsmodels and scikit-learn (versions pinned in `uv.lock`). Tests are
+two-sided at α = 0.05.
 
-### Cohort and severity groups (Table 1, Tables 2a and 2b, Figures 4 and 5)
-
-Continuous values are median (IQR), yes/no values n (%). Across the three GCS groups: Kruskal–Wallis test for
-continuous values; for yes/no values, Pearson χ² without continuity correction, or the Fisher–Freeman–Halton
-exact test when an expected count is below 5. Pairs of groups: Mann–Whitney U test (continuous) or Fisher's
-exact test (yes/no). Trend across the ordered groups: Spearman ρ with a percentile bootstrap 95% CI (resamples
-containing one group only are skipped). The difference in ρ between the two methods uses the same resamples
-for both; its p is twice the smaller share of differences on either side of 0.
-
-### Agreement between methods and readers (Figure 8, Supplementary Table S3 and Figure S1)
-
-Ratio Bland–Altman on r = ln(semi-automatic / ABC/2): mean ratio exp(mean r) with a t-based 95% CI; limits of
-agreement exp(mean r ± 1.96 SD), with exact 95% CIs from the noncentral t distribution (Carkeet, 2015).
-Patients with 0 mL by either method are left out of the ratio analyses, where the ratio is undefined. Paired
-difference (all patients): Wilcoxon signed-rank test. Proportional bias, i.e. whether the gap between methods
-grows with hematoma size: Spearman ρ of the ln ratio with mean volume.
-
-Readers, per method: ICC(2,1) (two-way random effects, absolute agreement, single rater) on mL and on ln
-volume (patients with 0 mL by either reader left out of both), with a percentile bootstrap 95% CI (2000
-resamples, seed 20261207), and the same ratio Bland–Altman, reader 2 / reader 1.
-
-### D-dimer correlations (Figure 6)
-
-Spearman ρ with a percentile bootstrap 95% CI, the same resamples for every row.
-
-### Models (Tables 3a, 3b and 4, Figures 7 and 9, Supplementary Tables S1 and S2)
-
-Death: logistic regression. GCS group: proportional-odds (cumulative logit) regression. Each finding is first
-tested alone (univariable), then in two multivariable models per outcome that differ only in the volume
-method: age, sex, hematoma volume, IVH and D-dimer, plus admission GCS in the death models only (in the
-GCS-group models, GCS is the outcome). Events per variable (EPV): 52 deaths / 6 ≈ 9; smallest GCS group
-22 / 5 ≈ 4.
-
-Continuous predictors are standardized, so each OR is per SD. Hematoma volume and D-dimer are right-skewed and
-enter as ln(value + 1); the + 1 keeps 0 mL defined. Multivariable p values and 95% CIs use the Wald statistic
-on a t distribution with n minus the number of estimated parameters (intercept or cut-points included) as
-degrees of freedom; univariable fits use the Wald z. Multivariable p values are not Holm-adjusted. Predictors
-are dropped one at a time while any variance inflation factor exceeds 5.
-
-Logistic models switch from maximum likelihood to Firth's penalized likelihood (FLIC intercept) when the
-full-data fit fails (no convergence, a non-finite or zero SE, or separation) or when more than 5% of the
-bootstrap refits fail. Proportional-odds models are always fitted by maximum likelihood; their assumption is
-checked with the Brant test (variance from 200 bootstrap refits where the analytic covariance is not positive
-definite). Infratentorial hemorrhage (3 patients) has an empty cell against the GCS groups, so its OR is not
-estimable in Supplementary Table S2; it is in no multivariable model. Models with raw volume (mL) are a sensitivity
-analysis, not reported in the tables.
-
-### Internal validation
-
-Bootstrap optimism correction (Harrell). Each resample refits the model; optimism is the mean of (performance
-on the resample − performance on the original patients); corrected = apparent − optimism. Resamples missing an
-outcome level, or whose refit fails, are skipped. The 95% CI of a corrected measure scores the full-data model
-on the same resamples (percentile) and is shifted by the optimism. Death models: AUC, Brier score and
-calibration slope. GCS-group models: C-index, plus AUC and calibration slope at each step of the ordered
-outcome (GCS ≤ 12 vs 13–15 and GCS ≤ 8 vs 9–15). The paper reports the corrected AUC and C-index with the
-added value of D-dimer; the notebook's INFERENTIAL AND MULTIVARIATE cells show every measure.
-
-### Added value of D-dimer (text)
-
-Each multivariable model is refitted by maximum likelihood with and without D-dimer: likelihood-ratio test,
-and the change in optimism-corrected AUC (C-index for the GCS group) on the resamples shared by both models.
-Its 95% CI applies both full-data fits, unchanged, to the same resamples and is then shifted by the difference
-in optimism.
-
-### Discrimination of each volume alone (Table 5, Figure 10)
-
-Death and each GCS step: AUC with a DeLong 95% CI (logit scale); the two methods compared by the DeLong test.
-GCS group: Harrell's C-index (tied scores count ½) with a percentile bootstrap 95% CI; the two methods
-compared by paired bootstrap, p as for the difference in ρ above. Youden cut-offs in mL for each method and
-outcome (positive = volume ≥ cut-off), with Wilson 95% CIs for sensitivity and specificity, and a 95% CI for
-the cut-off from re-picking it in every resample (percentile).
-
-### Intraventricular hemorrhage (Figure 11, text)
-
-Interaction: volume, IVH and volume × IVH alone in a logistic or proportional-odds model; the interaction is
-tested by likelihood ratio, 1 df (Wald for a Firth fit, death models only). ORs are per doubling of
-(volume + 1 mL); the raw-volume version gives them per 10 mL. Agreement: ratio Bland–Altman within each IVH group; the
-difference in mean ratio by linear regression of the ln ratio on IVH, adjusted for ln mean volume; the
-difference in spread by the Brown–Forsythe test on the residuals of that regression without IVH.
-
-### Multiple testing
-
-p values are Holm-adjusted within each family:
-
-- Table 2a: age, sex, IVH and infratentorial location together; the two volumes together. D-dimer is one test;
-  mortality is shown unadjusted.
-- Table 2b: the three pairs of each row; the two volume rows together (six tests).
-- Table 3a: across rows.
-- D-dimer correlations (Figure 6): across rows.
-- Added value of D-dimer and the IVH interaction: the ABC/2 and the semi-automatic test together, per outcome
-  (two tests each).
-- IVH and agreement: the mean-ratio and the spread test together.
-- Table 5: the C-index comparison on the GCS group is the single primary test, unadjusted. The mortality and
-  threshold rows are secondary and unadjusted.
-- Raw-volume rows are sensitivity analyses and unadjusted.
+| Purpose | Method |
+|---|---|
+| Summaries | Median (IQR); n (%) |
+| Three or more groups | Kruskal–Wallis; χ² without continuity correction, or Fisher–Freeman–Halton exact test when an expected count is below 5 |
+| Two groups | Mann–Whitney U; Fisher's exact test |
+| Paired values | Wilcoxon signed-rank test |
+| Correlation and trend | Spearman ρ with percentile bootstrap 95% CI |
+| Agreement | Ratio Bland–Altman (log scale) with exact CIs for the limits of agreement (noncentral t); ICC(2,1), absolute agreement |
+| Binary outcome | Logistic regression; Firth penalized likelihood (FLIC) when maximum likelihood fails |
+| Ordered outcome | Proportional-odds (cumulative logit) regression; Brant test |
+| Predictor scale | Right-skewed predictors as ln(x + 1); continuous predictors standardized (OR per SD) |
+| Collinearity | Stepwise removal while any VIF exceeds 5 |
+| Model p values and CIs | Wald (t distribution in multivariable models) |
+| Added value of a predictor | Likelihood-ratio test; change in optimism-corrected AUC or C-index |
+| Internal validation | Bootstrap optimism correction (Harrell): AUC, C-index, Brier score, calibration slope |
+| Discrimination | AUC with DeLong CI and test; Harrell's C-index; Youden cut-off with Wilson CIs |
+| Interaction | Product term, likelihood-ratio test |
+| Equal spread | Brown–Forsythe test |
+| Multiple testing | Holm within each family (families in `library_of_stones/models.py`) |
+| Bootstrap | 1000 resamples (2000 for ICC) with fixed seeds |
 
 ## 🗺️ Where each table and figure comes from
 
