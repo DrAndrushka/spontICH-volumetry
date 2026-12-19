@@ -42,7 +42,7 @@ The analysis asks:
 ## 🔄 Workflow
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Coded spreadsheet] --> B[Cleaning<br/>rename, schema, rules,<br/>row filters]
     B --> C[Missingness,<br/>derived columns,<br/>final type checks]
     C --> D[Description and<br/>association tests<br/>not used in the paper]
