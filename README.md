@@ -27,8 +27,8 @@ The models are for research and need external validation before any clinical use
 - **Primary outcome:** neurological severity on admission (`GCS_group_admission`), an ordered group: mild (GCS
   13–15), moderate (9–12) or severe (≤ 8). GCS ≤ 12 and GCS ≤ 8 are also analyzed as yes/no outcomes (the two
   steps of the ordered group).
-- **Secondary outcome:** in-hospital death (`died`). The discharge record codes death as GCS 0, which the code
-  reads as death.
+- **Secondary outcome:** in-hospital death (`died`), taken from the discharge record, where a GCS of 0 codes
+  death.
 
 The analysis asks:
 
@@ -97,8 +97,8 @@ Spearman ρ with a percentile bootstrap 95% CI, the same resamples for every row
 Death: logistic regression. GCS group: proportional-odds (cumulative logit) regression. Each finding is first
 tested alone (univariable), then in two multivariable models per outcome that differ only in the volume
 method: age, sex, hematoma volume, IVH and D-dimer, plus admission GCS in the death models only (in the
-GCS-group models, GCS is the outcome). Events per variable (EPV): 52 deaths / 6 ≈ 9; smallest GCS group 22 / 5
-≈ 4.
+GCS-group models, GCS is the outcome). Events per variable (EPV): 52 deaths / 6 ≈ 9; smallest GCS group
+22 / 5 ≈ 4.
 
 Continuous predictors are standardized, so each OR is per SD. Hematoma volume and D-dimer are right-skewed and
 enter as ln(value + 1); the + 1 keeps 0 mL defined. Multivariable p values and 95% CIs use the Wald statistic
@@ -110,8 +110,8 @@ Logistic models switch from maximum likelihood to Firth's penalized likelihood (
 full-data fit fails (no convergence, a non-finite or zero SE, or separation) or when more than 5% of the
 bootstrap refits fail. Proportional-odds models are always fitted by maximum likelihood; their assumption is
 checked with the Brant test (variance from 200 bootstrap refits where the analytic covariance is not positive
-definite). Infratentorial hemorrhage (3 patients) leaves an empty cell in the GCS-group table, so its OR
-cannot be estimated there; it is in no multivariable model. Models with raw volume (mL) are a sensitivity
+definite). Infratentorial hemorrhage (3 patients) has an empty cell against the GCS groups, so its OR is not
+estimable in Supplementary Table S2; it is in no multivariable model. Models with raw volume (mL) are a sensitivity
 analysis, not reported in the tables.
 
 ### Internal validation
@@ -142,8 +142,8 @@ the cut-off from re-picking it in every resample (percentile).
 ### Intraventricular hemorrhage (Figure 11, text)
 
 Interaction: volume, IVH and volume × IVH alone in a logistic or proportional-odds model; the interaction is
-tested by likelihood ratio, 1 df (Wald for a Firth fit, death models only). ORs are per doubling of (volume +
-1 mL); the raw-volume version gives them per 10 mL. Agreement: ratio Bland–Altman within each IVH group; the
+tested by likelihood ratio, 1 df (Wald for a Firth fit, death models only). ORs are per doubling of
+(volume + 1 mL); the raw-volume version gives them per 10 mL. Agreement: ratio Bland–Altman within each IVH group; the
 difference in mean ratio by linear regression of the ln ratio on IVH, adjusted for ln mean volume; the
 difference in spread by the Brown–Forsythe test on the residuals of that regression without IVH.
 
