@@ -59,7 +59,7 @@ EDA_PREDICTORS = [
 # The target comes from the notebook TARGET cell (inference gets target=TARGET).
 # Any model or candidate built from the target is dropped automatically (derivation sources, built_from).
 # How many predictors the selected top-k model takes (model ID top_<k>_variables); 6 if left out.
-MODEL_SELECTION_K = 3   # for every target (died: 52 deaths / 3 ≈ 17 per predictor; GCS: smallest group 23 / 3 ≈ 8)
+MODEL_SELECTION_K = 3   # for every target (died: 52 deaths / 3 ≈ 17 per predictor; GCS: smallest group 22 / 3 ≈ 7)
 # Defaults to the EDA candidate pool; replace this list to choose another.
 # The log copies stay out: selection keeps the predictors and top_k models as they were.
 LOG_SCALE_COPIES = {'volume_abc2_log', 'volume_semiauto_log'}
