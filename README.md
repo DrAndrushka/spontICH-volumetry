@@ -6,13 +6,12 @@ Zaguzovs, Eraslan, Balodis; submitted to *Diagnostics*).
 
 The cohort is 123 adults with spontaneous intracerebral hemorrhage (ICH). The code compares ABC/2 and
 semi-automatic hematoma volumes, relates each to neurological severity and in-hospital death, and tests
-whether admission D-dimer adds to the models for both outcomes.
+whether admission D-dimer adds to the models for both outcomes. The models are for research and need external
+validation before any clinical use.
 
 🔒 Patient data are not in this repository. They are available from the corresponding author on reasonable
 request with approval of the ethics committee. With the data in place, the notebook reproduces every table and
 figure of the paper.
-
-The models are for research and need external validation before any clinical use.
 
 ## 🩺 Study
 
@@ -164,8 +163,6 @@ p values are Holm-adjusted within each family:
 - Raw-volume rows are sensitivity analyses and unadjusted.
 
 ## 🗺️ Where each table and figure comes from
-
-The notebook's Results cells follow the paper's order.
 
 | Notebook cell | Paper |
 |---|---|
